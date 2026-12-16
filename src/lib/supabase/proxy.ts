@@ -40,7 +40,9 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(to);
   }
 
-  if (signedIn && (pathname === '/auth/sign-in' || pathname === '/auth/sign-up')) {
+  // Signed-in visitors skip the sign-in pages, unless they were sent there
+  // with an error to read (this also prevents a redirect loop).
+  if (signedIn && (pathname === '/auth/sign-in' || pathname === '/auth/sign-up') && !request.nextUrl.searchParams.has('error')) {
     const to = request.nextUrl.clone();
     to.pathname = '/home';
     to.search = '';
