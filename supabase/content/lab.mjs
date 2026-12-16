@@ -198,7 +198,7 @@ export const labLessons = [
       { id: 'you', criterion: 'audience', type: 'includes_any', params: { terms: ['you', 'your'] }, label: 'Speaks directly to them', pass: 'You spoke directly to your listener.', fail: 'Talk to them directly using "you".', why: 'Using "you" connects the idea to their life.' },
     ],
     self_review: ['A non-technical person would understand every word', 'My comparison actually fits', 'I said why it matters to them'],
-    model_answer: 'A web browser is the app on your phone that opens websites, like Chrome. When you tap a link, the browser asks another computer far away to send that page, a bit like sending someone to collect a parcel for you. When the parcel arrives, the browser unpacks it and arranges the words and pictures neatly on your screen. Without it, websites would just be piles of code.',
+    model_answer: 'A web browser is the app on your phone that opens websites, like Chrome. When you tap a link, the browser asks a computer far away to send that page. It is a bit like sending someone to collect a parcel for you. When the parcel arrives, the browser unpacks it. Then it arranges the words and pictures neatly on your screen. Without it, websites would just be piles of code.',
   },
   {
     track: 'technical-communication', order: 2, slug: 'writing-commit-messages',
@@ -344,7 +344,7 @@ export const labLessons = [
       { id: 'rec', criterion: 'clarity', type: 'includes_any', params: { terms: ['recommend', 'suggest', 'i\'d go with', 'best option', 'i would'] }, label: 'Makes a recommendation', pass: 'You made a recommendation.', fail: 'Recommend one option.', why: 'Clients hire you for your judgement.' },
     ],
     self_review: ['The client would understand every word', 'I did not overpromise', 'I gave a clear recommendation'],
-    model_answer: 'Hi Achieng, I understand why online payments would help: fewer no-shows and less cash to handle. Taking payments safely needs careful testing, so it would take about two weeks, not three days. By Friday I can add a "pay at the salon" note and a deposit request by M-Pesa with your till number. I recommend we launch with that on Friday and add full online payments by the end of the month. Shall I go ahead?',
+    model_answer: 'Hi Achieng, I understand why online payments would help: fewer no-shows and less cash to handle. Taking payments safely needs careful testing, so it would take about two weeks, not three days. Instead, by Friday I can add a "pay at the salon" note and a deposit request by M-Pesa with your till number. I recommend we launch with that on Friday and add full online payments by the end of the month. Shall I go ahead?',
   },
   {
     track: 'collaboration-and-workplace', order: 2, slug: 'code-review-comments',
