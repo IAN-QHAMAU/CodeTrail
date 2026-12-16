@@ -534,8 +534,12 @@ table. The full SQL is in `supabase/migrations/`.
 ## 16. Setting up Supabase
 
 1. Create a project at [supabase.com](https://supabase.com).
-2. **SQL Editor:** run every file in `supabase/migrations/` in filename order,
-   then run `supabase/seed.sql`.
+2. **SQL Editor:** run every file in `supabase/migrations/` in filename order.
+   Then load the content by running `supabase/seed/seed-01.sql` to
+   `seed-13.sql` in order. The SQL Editor rejects the single large
+   `supabase/seed.sql`, so the parts hold the same content in smaller pieces.
+   They are safe to run again; `supabase/seed.sql` is for the Supabase CLI or
+   `psql`.
 3. **Authentication → Providers:** keep Email enabled with "Confirm email" on.
 4. **Authentication → URL Configuration:**
    - Site URL: `http://localhost:3000` for now (your Vercel URL later).

@@ -18,7 +18,7 @@ export default async function Landing() {
 
   return (
     <div className="min-h-dvh">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
         <Logo />
         <nav className="flex items-center gap-2" aria-label="Account">
           {signedIn ? (
@@ -34,28 +34,29 @@ export default async function Landing() {
 
       <main id="main">
         {/* Hero */}
-        <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 pt-8 md:grid-cols-[1.15fr_0.85fr] md:pt-16">
+        <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 pb-12 pt-4 md:grid-cols-[1.2fr_0.8fr] md:gap-12 md:pb-14 md:pt-8">
           <div className="animate-rise">
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-fern/50 bg-mint px-3 py-1 text-sm font-bold text-fern-deep">
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-fern/50 bg-mint px-3 py-1 text-sm font-bold text-fern-deep">
               <Sparkles size={15} aria-hidden /> No coding experience needed
             </p>
-            <h1 className="text-[2.4rem] font-bold leading-[1.08] tracking-tight md:text-[3.4rem]">
-              Don&apos;t just learn to code.<br />
-              <span className="text-fern-deep">Become someone who can build</span> and explain what you built.
+            <h1 className="text-[2.2rem] font-bold leading-[1.06] tracking-tight md:text-[3rem]">
+              <span className="block">Don&apos;t just learn to code.</span>
+              <span className="block text-fern-deep">Become someone who can build</span>
+              <span className="block">and explain what you built.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-slate-deep">
+            <p className="mt-4 max-w-xl text-[17px] text-slate-deep md:text-lg">
               A guided six-month trail from your very first HTML tag to deploying your own full-stack app, with practice in communicating like a professional and a calm guide to the tech world along the way.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <ButtonLink href={signedIn ? '/home' : '/auth/sign-up'} variant="primary" size="lg">
                 {signedIn ? 'Continue learning' : 'Start the trail'} <ArrowRight size={18} aria-hidden />
               </ButtonLink>
               <ButtonLink href="#how" variant="ghost" size="lg">How it works</ButtonLink>
             </div>
-            <p className="mt-4 text-sm text-slate-deep">Free. Works on your phone. Learn at your own pace.</p>
+            <p className="mt-3 text-sm text-slate-deep">Free. Works on your phone. Learn at your own pace.</p>
           </div>
 
-          <div className="relative mx-auto w-full max-w-sm" aria-hidden>
+          <div className="relative mx-auto mb-4 w-full max-w-sm md:mb-0 md:mr-0" aria-hidden>
             <div className="rounded-[20px] border border-line bg-card p-5 shadow-[var(--shadow-raised)]">
               <div className="flex items-center gap-3">
                 <Companion who="sprout" expression="encouraging" size={64} />
