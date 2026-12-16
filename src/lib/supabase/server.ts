@@ -5,11 +5,12 @@ import { supabaseEnv } from './env';
 
 /** A Supabase client for Server Components, Server Actions and Route Handlers. */
 export async function createClient() {
+  // Read cookies first so every page using this client renders per request.
+  const cookieStore = await cookies();
   const { url, key, configured } = supabaseEnv();
   if (!configured) {
     throw new Error('Supabase is not configured. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local.');
   }
-  const cookieStore = await cookies();
   return createServerClient(url!, key!, {
     cookies: {
       getAll() {
