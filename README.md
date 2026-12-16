@@ -2,10 +2,11 @@
 
 > **Don't just learn to code. Become someone who can build and explain what you built.**
 
-CodeTrail is a mobile-first Progressive Web App that walks a complete beginner,
-someone who has never written a line of code, through a six-month path to
-planning, building, deploying and *talking about* real full-stack web
-applications.
+CodeTrail is a mobile-first Progressive Web App that takes a complete beginner,
+someone who has never written a line of code, on a six-month path to planning,
+building and deploying real full-stack web applications. Along the way it
+teaches them to communicate like a professional and to understand the
+technology industry they are joining.
 
 It is not a video course. It is a guided trail: small lessons, immediate
 practice, real projects, and a few friendly companions who show up when they
@@ -16,21 +17,24 @@ are useful and stay quiet when they are not.
 ## Contents
 
 1. [Who it is for](#1-who-it-is-for)
-2. [The three trails](#2-the-three-trails)
+2. [Three abilities, one product](#2-three-abilities-one-product)
 3. [Product principles](#3-product-principles)
 4. [The six-month curriculum](#4-the-six-month-curriculum)
-5. [The Communication Trail](#5-the-communication-trail)
-6. [Trail Notes: tech facts](#6-trail-notes-tech-facts)
-7. [The companions](#7-the-companions)
-8. [Visual design system](#8-visual-design-system)
-9. [Learning engine](#9-learning-engine)
-10. [Trail Momentum (progress without guilt)](#10-trail-momentum-progress-without-guilt)
-11. [Architecture](#11-architecture)
-12. [Data model](#12-data-model)
-13. [PWA and offline](#13-pwa-and-offline)
-14. [Build phases](#14-build-phases)
-15. [Getting started (developers)](#15-getting-started-developers)
-16. [Working on this repo](#16-working-on-this-repo)
+5. [Communication Lab](#5-communication-lab)
+6. [Tech Pulse](#6-tech-pulse)
+7. [How the three connect](#7-how-the-three-connect)
+8. [The companions](#8-the-companions)
+9. [Visual design system](#9-visual-design-system)
+10. [Learning engine](#10-learning-engine)
+11. [Trail Momentum](#11-trail-momentum)
+12. [Navigation and app areas](#12-navigation-and-app-areas)
+13. [Architecture](#13-architecture)
+14. [Data model](#14-data-model)
+15. [PWA and offline](#15-pwa-and-offline)
+16. [Setting up Supabase](#16-setting-up-supabase)
+17. [Running locally](#17-running-locally)
+18. [Build phases](#18-build-phases)
+19. [Working on this repo](#19-working-on-this-repo)
 
 ---
 
@@ -47,24 +51,23 @@ The test every screen must pass:
 
 > Someone who has never heard the word "HTML" opens CodeTrail, understands what
 > to do, enjoys it, keeps going, and six months later shows another person an
-> app they built, and can explain how it works with confidence.
+> app they built, explains clearly how it works, and talks with confidence
+> about where the industry is heading.
 
 ---
 
-## 2. The three trails
+## 2. Three abilities, one product
 
-Writing code is half the job. The other half is explaining it, asking for help
-well, and presenting your work. CodeTrail runs three trails side by side:
-
-| Trail | What it builds | How it shows up |
+| Ability | Where it lives | What it builds |
 | --- | --- | --- |
-| **Code Trail** | Technical skill: HTML through Next.js, Supabase and deployment | Lessons, exercises, playground, projects |
-| **Communication Trail** | Confidence speaking and writing like a developer | Short paired lessons, sample scripts, rewrite drills, say-it-aloud practice |
-| **Trail Notes** | Curiosity and context about the tech world | Occasional, dismissible "did you know" cards tied to what you are learning |
+| **Build technology** | **Learn** and **Build** (the Code Trail) | HTML through Next.js, Supabase and deployment, through lessons, exercises, a playground and real projects |
+| **Communicate effectively** | **Communication Lab** | Speaking, writing, presenting and interviewing, through practice with structured feedback |
+| **Understand the industry** | **Tech Pulse** | Curated, sourced explanations of what is happening in technology and why it matters |
 
-The Code Trail is the spine. The Communication Trail is paired with it stage by
-stage, so the learner practises explaining exactly what they just learned.
-Trail Notes are seasoning, never the meal.
+The Code Trail is the spine. Communication Lab and Tech Pulse are separate
+modules with their own pages, but they share the same account, profile and
+progress system, and they appear inside the Code Trail only when the moment is
+right (see [How the three connect](#7-how-the-three-connect)).
 
 ---
 
@@ -84,8 +87,8 @@ Every feature must help the learner do at least one of these:
 - build confidence through progress they can actually measure.
 
 What we avoid: crowded dashboards, walls of text, animation for its own sake,
-fake progress, guilt-driven streaks, and gamification that rewards opening the
-app rather than learning.
+fake progress, fake AI feedback, made-up news, guilt-driven streaks, endless
+feeds, and gamification that rewards opening the app rather than learning.
 
 ---
 
@@ -103,368 +106,524 @@ speed and can revisit any completed stage.
 | 5. Building the Backend | 5 | Frontend vs backend, SQL, PostgreSQL, Supabase, auth, CRUD, relationships, Row Level Security, storage, security basics | Auth app · Personal finance tracker · Full-stack app with persistent data |
 | 6. From Developer to Builder | 6 | Next.js App Router, server/client components, PWAs, service workers, performance, SEO, Vercel, env vars, production debugging, responsible AI use, reading docs | **Final project:** plan, design, build and deploy an original full-stack PWA, then present it |
 
-Each stage contains real instructional content, interactive exercises,
-practical projects and measurable learning outcomes. All curriculum lives in
-the database and is seeded with real lessons; there is no lorem ipsum.
+All curriculum lives in the database and is managed from the admin area. The
+seed ships real lessons with real exercises, never lorem ipsum. Stages that are
+not fully written yet show their objectives and projects with an honest
+"lessons in progress" label rather than empty filler.
 
 ---
 
-## 5. The Communication Trail
+## 5. Communication Lab
 
 A developer who can explain their work clearly gets helped faster, hired
-sooner and trusted more. The Communication Trail teaches that skill in the same
-small-lesson style as the code, and it is paired to each stage so the learner
-always has something real to talk about.
+sooner and trusted more. Communication Lab treats communication as a practical
+skill that improves through deliberate practice, feedback and repetition.
 
-### Paired skills by stage
+### Tracks
 
-| Stage | Communication skill | What the learner practises |
-| --- | --- | --- |
-| 1 | **Explaining simply** | A 30-second "what I'm learning" intro. Explaining how a website reaches your phone to a friend who doesn't code. |
-| 2 | **Asking for help well** | The bug report formula: *what I expected → what happened → what I tried → my question.* |
-| 3 | **Writing like a developer** | Clear commit messages, a project README, a GitHub issue someone else can act on. |
-| 4 | **Showing your work** | A two-minute project demo walkthrough. Giving and receiving feedback without getting defensive. |
-| 5 | **Talking to non-developers** | Explaining a trade-off, giving an honest estimate, saying "I don't know yet. Here's how I'll find out." |
-| 6 | **Pitching and interviewing** | Presenting the final project, answering "tell me about something you built", the written project explanation. |
+| Track | Covers |
+| --- | --- |
+| **A. Everyday Communication** | Organising thoughts before speaking, expressing ideas clearly, active listening, asking meaningful questions, giving and receiving feedback, confidence in conversations, communicating respectfully |
+| **B. Professional Writing** | Emails, workplace messages, concise explanations, professional introductions, meeting summaries, project documentation, requests and follow-ups, communicating delays |
+| **C. Technical Communication** | Explaining concepts to beginners, explaining code and logic, code comments, README files, GitHub issues, commit messages, documenting APIs, explaining technical decisions |
+| **D. Presentations and Speaking** | Structuring a talk, introducing yourself, presenting projects, explaining technical work, speaking in meetings, short presentations, answering unexpected questions |
+| **E. Collaboration and Workplace Readiness** | Working in teams, professional etiquette, client communication, managing expectations, technical discussions, handling disagreement, receiving criticism, code reviews |
+| **F. Interviews and Career Communication** | Introducing yourself, explaining your experience, discussing projects, behavioural questions, explaining technical challenges, asking interviewers good questions, networking and LinkedIn |
 
-### Lesson formats
+### Activity types
 
-- **Before / after scripts.** A weak example next to a strong rewrite, with the
-  specific changes highlighted and explained.
+| Type | What the learner does |
+| --- | --- |
+| `writing` | Writes a message, email, README section or explanation |
+| `rewrite` | Improves a weak example, then compares before and after |
+| `speaking` | Answers a prompt aloud with a timer; optional on-device recording |
+| `project_explanation` | Explains something they built in the Code Trail |
+| `workplace_scenario` | Responds to a realistic team situation |
+| `client_conversation` | Responds to a non-technical client |
+| `technical_explanation` | Explains a technical idea to a specific audience |
+| `interview` | Answers an interview question using a structure such as STAR |
+| `presentation` | Plans and delivers a short talk from an outline |
 
-  > *Before:* "My code doesn't work, can someone help?"
-  >
-  > *After:* "My quiz app should show the score after the last question, but
-  > the page goes blank. The console says `score is not defined` on line 42.
-  > I checked that `score` is declared inside `startQuiz()`. Is it a scope
-  > problem?"
+### The feedback engine, honestly
 
-- **Rewrite drills.** The learner rewrites a vague message using a checklist,
-  then compares against a model answer.
-- **Fill-the-frame templates.** Sentence frames that make a hard thing easy to
-  start: *"I built ___ so that ___. The trickiest part was ___, and I solved it
-  by ___."*
-- **Say it aloud.** A short prompt, a timer, and an optional recording that
-  **stays on the device** for the learner to play back. Nothing is uploaded.
-- **Confidence phrase bank.** Honest, professional phrases for moments that
-  feel awkward: not knowing an answer, disagreeing, asking for more time,
-  admitting a mistake.
+Every activity is assessed against six criteria: **clarity, structure,
+relevance, professional tone, completeness and audience awareness.**
 
-Communication lessons earn XP and feed a **Communication** branch of the Skill
-Map (Explaining, Asking, Writing, Presenting). Mastery is based on completed
-drills and self-review checklists, not on how often a page was opened.
+Feedback comes from three clearly labelled sources:
 
-The final project requires a written explanation and a short presentation
-script, so the trail ends where it began: someone proudly explaining what they
-built.
+1. **Automated checks.** Each lesson defines concrete, transparent checks for
+   its criteria, for example "states what you expected and what happened",
+   "under 120 words", "includes a clear request", "avoids filler openers".
+   These check structure and required elements. They do not claim to
+   understand meaning, and the UI says so.
+2. **Self-review.** A short checklist the learner scores honestly, which
+   matters most for speaking, where we do **not** claim to assess voice,
+   accent or pronunciation.
+3. **Optional AI feedback (not built yet).** If added later, it runs only when
+   an AI key is configured on the server, is always labelled as AI feedback,
+   is never shown as the only judgement, and is never used to grade voice.
 
----
+The score is 80% automated checks and 20% self-review. The rules live with each
+activity in the database and are re-run on the server when a response is
+submitted. Spoken practice can be recorded in the browser; the recording stays
+on the device, is never uploaded and is never scored.
 
-## 6. Trail Notes: tech facts
+Every piece of feedback shows:
 
-Small, true, interesting facts that give context to what the learner is doing.
+- what they did well;
+- what could improve;
+- why it matters;
+- a stronger example response;
+- a button to try again, with a before-and-after comparison of attempts.
 
-**Examples**
+**Voice recording** uses the browser's MediaRecorder when the learner allows
+microphone access. Recordings stay on the device for playback and reflection.
+Nothing is uploaded.
 
-- The first website, made by Tim Berners-Lee at CERN in 1991, is still online
-  at `info.cern.ch`.
-- The first version of JavaScript was written by Brendan Eich in about ten
-  days in 1995.
-- CSS was first proposed by Håkon Wium Lie in 1994, when the web had no
-  standard way to style pages.
-- In 1947, Grace Hopper's team taped a moth into their logbook with the note
-  "first actual case of bug being found."
+### Ongoing, not one-off
 
-**Rules**
-
-- **Accurate and sourced.** Every fact stores a source link, shown on the card.
-- **Stage-aware.** A fact about React never appears before React is taught.
-- **Polite.** Shown as a small dismissible card, at most once per session,
-  never during a quiz, exercise or code challenge, and only at natural pauses
-  (lesson completed, dashboard return).
-- **Optional.** Learners can turn Trail Notes off in settings; a "Trail Notes"
-  page lists every fact they have seen.
-- **Database-driven,** so new facts are added from the admin area, not in code.
+Communication Lab is a track the learner returns to for all six months. The
+Code Trail points into it at the right moments, so practice is always about
+something real they just did.
 
 ---
 
-## 7. The companions
+## 6. Tech Pulse
 
-Original characters with a single, coherent illustration style: simple
-geometric shapes, a thick ink outline, flat palette fills, one highlight. Each
-has a clear job and a small set of expressions. They appear where they help and
-nowhere else.
+A calm, curated technology publication for learners. Not a news aggregator and
+not an endless feed.
 
-| Companion | Role | Personality | Appears at |
+### Sections
+
+| Section | What it is |
+| --- | --- |
+| **Tech in 2 Minutes** | Short explainers of important developments: *What happened? What is it? Why does it matter? Who is affected? What should a beginner understand?* |
+| **Developer Radar** | Framework and language releases, new tools, open-source releases, AI coding tools and security advisories, explained by their practical impact rather than as version lists |
+| **Beyond the Code** | Technology businesses, industry shifts, African and Kenyan innovation, startups, careers and the economics of technology |
+| **The Big Idea** | An evergreen library: how the internet works, what happens when a page loads, databases, cloud, APIs, authentication, AI models, cybersecurity, open source, how software companies make money |
+| **Trail Notes** | Small, true, sourced facts shown occasionally as a dismissible card at natural pauses |
+
+### Categories
+
+Artificial Intelligence · Web Development · Programming Languages · Developer
+Tools · Cybersecurity · Cloud Computing · Data and Analytics · Mobile and PWA ·
+Startups and Entrepreneurship · African Tech and Innovation · Open Source ·
+Emerging Technologies
+
+### Content pipeline: no fabricated news
+
+```
+Trusted sources ──► Feed ingestion ──► Candidate items ──► Editor writes ──► Published
+(official blogs,     (scheduled job,     (headline, link,     the explainer,     article with
+ engineering blogs,   stores only what    source, published    sets status        dates and
+ African tech press)  the feed says)      and retrieved dates) and confirmation   source shown
+```
+
+- **Sources** are a curated list of official blogs, engineering blogs,
+  reputable publications, research institutions and African technology
+  outlets, stored in the database.
+- **Ingestion** reads their public feeds and stores only what the feed states:
+  title, link, source, publication date and retrieval date. It never invents
+  summaries, quotes or dates.
+- **Nothing auto-publishes.** An editor (admin) turns a candidate into an
+  article, writes the explanation and publishes it.
+- **Every time-sensitive article stores** headline, summary, category, source
+  name, original URL, publication date, retrieval date, tags and content type.
+- **Confirmation status** is shown on every article: *Confirmed*, *Opinion*,
+  *Prediction* or *Rumour*.
+- **Publication date is prominent**, and articles older than a set window are
+  labelled *Older update* so nothing stale looks current.
+
+### Personalisation without a feed
+
+- Learners follow the categories they care about.
+- Each explainer has a **beginner layer** and a **deeper layer**. Learners in
+  early stages see the beginner layer first; the deeper layer is one tap away.
+- The home of Tech Pulse shows a **small, finite set** of items with reading
+  time, and says "You're up to date" when you are.
+
+### Knowledge retention
+
+Selected articles end with an optional quick quiz, a reflection question, a
+concept check, further reading or a small exploration task. Saved articles,
+completed reads and quiz results are tracked.
+
+---
+
+## 7. How the three connect
+
+Connections are suggestions at natural moments, never interruptions.
+
+| When the learner... | CodeTrail suggests... |
+| --- | --- |
+| Completes their first HTML page | Communication Lab: *Explain what you built* in 60 seconds |
+| Finishes their first project | Communication Lab: a short project presentation |
+| Learns Git and GitHub | Communication Lab: write a README and three commit messages |
+| Studies APIs | Tech Pulse: The Big Idea *How APIs connect applications*, plus related Developer Radar items |
+| Starts React | Tech Pulse: beginner layer of relevant React updates |
+| Builds a full-stack app | Communication Lab: explain your app's architecture to a non-developer |
+| Approaches the final project | Communication Lab: mock interview and final presentation challenge |
+
+These links are stored as data (`curriculum_links`), so editors can add more
+without code changes.
+
+---
+
+## 8. The companions
+
+Original characters with one coherent illustration style: simple geometric
+shapes, a thick ink outline, flat palette fills, one highlight. Each has a clear
+job and a small set of expressions. They appear where they help and nowhere
+else.
+
+| Companion | Role | Personality | Appears in |
 | --- | --- | --- | --- |
-| **Sprout** 🌱 | Guide | Warm, patient, plain-spoken | Welcome, onboarding, first lesson of each stage, return after a break |
-| **Pixel** 🎨 | Challenger | Curious, playful, a little cheeky | Practice, mini challenges, projects, milestone celebrations |
-| **Byte** 🔧 | Debugger | Calm, precise, never condescending | Hints, wrong answers, error recovery, difficult concepts |
-| **Echo** 💬 | Communication coach | Encouraging, direct, good listener | Communication Trail lessons, demo and pitch practice |
+| **Sprout** | Guide | Warm, patient, plain-spoken | Welcome, onboarding, dashboard, first lesson of a stage, return after a break |
+| **Pixel** | Challenger | Curious, playful, a little cheeky | Practice, challenges, projects, milestone celebrations |
+| **Byte** | Debugger | Calm, precise, never condescending | Hints, wrong answers, error recovery, difficult concepts |
+| **Echo** | Communication coach | Encouraging, direct, a good listener | Communication Lab, demo and interview practice |
+| **Flux** | Industry guide | Curious, grounded, sceptical of hype | Tech Pulse and Trail Notes |
 
-**Expressions** (each companion has at most five): `neutral`, `thinking`,
-`encouraging`, `celebrating`, `concerned`.
+**Expressions** (at most five each): `neutral`, `thinking`, `encouraging`,
+`celebrating`, `concerned`.
 
 **Rules of appearance**
 
-- At most **one** companion on screen at a time.
-- A companion speaks in one or two short lines, never a paragraph.
-- No companion inside the code editor itself.
+- At most one companion on screen at a time.
+- One or two short lines, never a paragraph.
+- Never inside the code editor or in the middle of an article.
 - Wrong answers bring Byte with an explanation and a hint, never a bare "Incorrect."
 - Celebrations are brief and skippable.
 - The tone stays mature enough for university students and young adults.
 
 ---
 
-## 8. Visual design system
+## 9. Visual design system
 
 Warm, calm, premium and technical without being intimidating. Think of a well
 made paper notebook on a desk next to a laptop, not a neon SaaS dashboard.
 
 ### Palette
 
-Every colour has a job. Fill colours are paired with darker *text* variants so
+Every colour has a job. Fill colours are paired with darker text variants so
 all text meets WCAG AA contrast on Paper.
 
 | Token | Hex | Role | Text variant (AA on Paper) |
 | --- | --- | --- | --- |
 | `ink` | `#17212B` | Primary text, dark surfaces, outlines | Already AA (15:1) |
 | `paper` | `#F8F7F2` | App background | Not used for text |
-| `fern` | `#79CBA4` | Progress, success, the "trail" itself | `fern-deep` `#2F7A5A` |
+| `fern` | `#79CBA4` | Progress, success, the trail itself (Learn, Build) | `fern-deep` `#2F7A5A` |
 | `mint` | `#DDF2E6` | Success and completed surfaces | Not used for text |
 | `ember` | `#F4A261` | Momentum, streaks, the one primary call to action per screen | `ember-deep` `#A8551A` |
-| `dusk` | `#EAE5FA` | Communication Trail and Echo surfaces | `dusk-deep` `#5B4BA0` |
+| `dusk` | `#EAE5FA` | Communication Lab surfaces | `dusk-deep` `#5B4BA0` |
 | `slate` | `#778391` | Borders, icons, large secondary text | `slate-deep` `#5E6975` |
 
 Usage rules:
 
-- Paper and ink do most of the work. Colour is used to *mean* something.
-- **Ember** appears sparingly, mostly on the "Continue learning" action, so the
-  next step is always obvious.
+- Paper and ink do most of the work. Colour is used to mean something.
+- Each module has a home colour: **fern** for the Code Trail, **dusk** for
+  Communication Lab, **ink on paper** for Tech Pulse, which reads like print.
+- **Ember** appears sparingly, mostly on "Continue learning", so the next step
+  is always obvious.
 - No gradients on surfaces, no glassmorphism, no floating decorative blobs.
 - Light fills (`fern`, `ember`) always carry `ink` text, never white.
-- A dark theme mirrors the system with `ink` as the surface and `paper` as text.
 
 ### Typography
 
 | Use | Typeface | Why |
 | --- | --- | --- |
 | Headings | **Bricolage Grotesque** | Warm and characterful without being childish |
-| Body | **Atkinson Hyperlegible** | Designed for legibility; kind to beginners reading on small screens |
+| Body | **Atkinson Hyperlegible** | Designed for legibility; kind to beginners on small screens |
+| Tech Pulse articles | **Newsreader** | An editorial serif so Tech Pulse reads like a publication |
 | Code | **JetBrains Mono** | Clear distinction between `0/O` and `1/l/I` |
-
-Headings stay modest in size. Body text is 16–18 px with a 1.6 line height.
 
 ### Shape and motion
 
 - 8 px spacing grid. Radius 12 px for cards, 8 px for controls, full for pills.
 - Borders over shadows; one soft shadow level for raised elements.
-- Motion is 150–250 ms ease-out, used for feedback only, and fully disabled
-  under `prefers-reduced-motion`.
+- Motion is 150 to 250 ms ease-out, for feedback only, disabled under
+  `prefers-reduced-motion`.
 - Lucide icons at a consistent 1.75 px stroke.
 
-### States we design for, not leave to chance
+### States designed on purpose
 
-Loading (skeletons), empty, error, offline, success, hover, focus (visible
-2 px `ink` ring), disabled, and first-time use.
+Loading (skeletons), empty, error, offline, success, hover, focus (a visible
+2 px ink ring), disabled, and first-time use.
 
 ---
 
-## 9. Learning engine
+## 10. Learning engine
 
-Lessons are data, rendered by a single engine from typed **blocks**:
+Lessons are data, rendered by one engine from typed **blocks**:
 
 | Block | Purpose |
 | --- | --- |
 | `explanation` | Short text, one idea per block |
-| `illustration` | Diagram or annotated image of a concept |
-| `code_example` | Highlighted, copyable code with line notes |
-| `exercise_code` | Editable code with tests or expected output |
-| `multiple_choice` | Knowledge check with per-option explanations |
-| `fill_in_code` | Blanks inside a code snippet |
-| `predict_output` | "What will this print?" |
-| `debug_challenge` | Broken code to fix |
-| `mini_project` | Small build with a checklist |
-| `script_compare` | Communication: before / after example |
-| `rewrite_drill` | Communication: rewrite with checklist and model answer |
-| `template_fill` | Communication: sentence frames |
-| `speak_aloud` | Communication: prompt, timer, on-device recording |
+| `illustration` | A labelled diagram of a concept |
+| `code_example` | Highlighted code with line notes |
+| `callout` | A tip, warning or "why this matters" note |
+| `exercise` | Renders one of the exercises below |
 | `summary` | Key takeaways |
 
-**Lesson flow:** Introduction → Explanation → Guided example → Practice →
-Knowledge check → Completion. Lessons take 5–15 minutes.
+| Exercise | Purpose |
+| --- | --- |
+| `multiple_choice` | Knowledge check with an explanation for each option |
+| `predict_output` | "What will this show?" |
+| `fill_in_code` | Blanks inside a snippet |
+| `code` | Write code in the playground; checks run against the result |
+| `debug` | Broken code to fix |
 
-**Feedback:** every wrong answer explains *why* and offers a progressive hint
-(nudge → pointer → near-solution). Solutions unlock only after an attempt.
+**Lesson flow:** Introduction → Explanation → Guided example → Practice →
+Knowledge check → Completion. Lessons take 5 to 15 minutes.
+
+**Answers are checked on the server.** Expected answers and solutions are not
+readable by the browser; a database function checks the answer and returns
+feedback. Wrong answers explain why and offer progressive hints. Solutions
+unlock only after an attempt.
 
 **Mastery is not completion.** Each topic moves through
-`introduced → practising → developing → confident`, based on exercise accuracy
-over time and project results. Topics that slip are scheduled for **spaced
-revision**: short review exercises that reappear after 1, 3, 7 and 21 days.
+`introduced → practising → developing → confident` based on accuracy over
+time. Topics that slip go into a **revision queue** that resurfaces short
+exercises after 1, 3, 7 and 21 days.
 
-**Playground:** CodeMirror 6 editor. HTML, CSS and JavaScript run in a
-sandboxed `iframe` (`sandbox="allow-scripts"`, no same-origin access).
-React and TypeScript are compiled in the browser for exercises. Full-stack work
-links out to a proper development environment; we do not pretend everything
-can run safely in the browser.
+**Playground:** CodeMirror 6. HTML, CSS and JavaScript run inside a sandboxed
+`iframe` (`sandbox="allow-scripts"`, no same-origin access). Code exercises
+send their check results back with `postMessage`. Full-stack work links out to
+a proper development environment; we do not pretend everything runs safely in
+the browser.
 
-**AI companion (optional, later):** a modular interface that explains code,
-simplifies errors and gives hints, using the learner's current stage so it
-never jumps ahead. It encourages thinking before revealing answers. The app is
-fully usable without it.
+**AI companion (planned, not built):** a possible server route that explains
+code, simplifies errors and gives hints for the learner's current stage. It is
+not part of this build. The app is complete without it, and no feedback in the
+app is presented as AI.
 
 ---
 
-## 10. Trail Momentum (progress without guilt)
+## 11. Trail Momentum
 
 - Learners choose a **weekly commitment** of 3, 4 or 5 active days.
-- A day counts only when real learning happens (a lesson, exercise, drill or
-  project step), not when the app is opened.
+- A day counts only when real learning happens (a lesson, exercise,
+  communication activity, quiz or project step), not when the app is opened.
 - Missing a day never resets progress to zero. The week is what counts.
-- Coming back after a break is met with a short welcome and a gentle revision
-  lesson, not a broken-streak warning.
-- XP, levels, skill badges, project milestones, optional weekly quests, an
-  achievement history and a learning calendar.
-- No artificial urgency, no endless engagement loops.
+- Returning after a break brings a short welcome and a gentle revision lesson,
+  not a broken-streak warning.
+- XP, levels, skill badges, project milestones, an achievement history and a
+  learning calendar.
+- XP is awarded only by database functions, so it cannot be edited from the
+  browser.
 
 ---
 
-## 11. Architecture
+## 12. Navigation and app areas
+
+| Navigation | Route | Purpose |
+| --- | --- | --- |
+| **Home** | `/home` | Greeting, Continue learning, weekly momentum, one suggestion from each module |
+| **My Trail** | `/trail` | The six-stage visual journey |
+| **Learn** | `/learn`, `/learn/[lesson]` | Lessons and the lesson workspace |
+| **Build** | `/build`, `/build/[project]` | Project workshop, portfolio and playground |
+| **Communication Lab** | `/lab`, `/lab/[lesson]` | Tracks, activities and feedback |
+| **Tech Pulse** | `/pulse`, `/pulse/[slug]` | Sections, articles, saved items, topic preferences |
+| **My Progress** | `/progress` | Skill map, achievements, calendar, history, settings |
+
+Also: `/` (public landing), `/auth/*` (sign up, sign in, reset, verify),
+`/onboarding`, `/offline`, `/admin/*`.
+
+**On mobile** a bottom bar shows five items: Home, Learn, Lab, Pulse, Me.
+My Trail lives inside Learn and Build inside Me, so the screen never
+overcrowds and the learning journey stays first.
+
+---
+
+## 13. Architecture
 
 | Layer | Choice |
 | --- | --- |
 | Framework | Next.js (App Router), React, TypeScript |
-| Styling | Tailwind CSS with the tokens above; shadcn/ui primitives where useful |
+| Styling | Tailwind CSS with the design tokens above |
 | Icons | Lucide |
 | Editor | CodeMirror 6 |
-| Backend | Supabase: PostgreSQL, Auth, Storage, Row Level Security |
-| PWA | Web app manifest + service worker |
-| Hosting | Vercel (frontend), Supabase hosted (backend) |
+| Backend | Supabase: PostgreSQL, Auth, Row Level Security |
+| PWA | Web app manifest and a hand-written service worker |
+| Hosting | Vercel and Supabase hosted |
 
-### App areas
-
-```
-/                     Public landing page
-/auth/*               Sign up, sign in, forgot / reset password, verify email
-/onboarding           Name, experience, goal, weekly commitment (one short flow)
-/dashboard            Greeting, continue learning, weekly momentum, next milestone, revision
-/trail                Six-stage visual journey
-/learn/[lesson]       Lesson workspace (split view on desktop, stacked on mobile)
-/communicate          Communication Trail hub and phrase bank
-/projects             Project workshop and portfolio
-/skills               Skill map (code + communication)
-/notes                Trail Notes seen so far
-/profile              Profile, history, achievements, settings
-/admin/*              Content management (admins only)
-```
-
-### Planned folder structure
+### Folder structure
 
 ```
 src/
-  app/                  Routes (App Router)
+  app/                    Routes (App Router)
+    (public)/             Landing and auth
+    (app)/                Signed-in areas sharing one shell
+    admin/                Content management
+    api/                  Feed ingestion and optional AI routes
   components/
-    ui/                 Design-system primitives
-    lesson/             Block renderers and lesson shell
-    companions/         Sprout, Pixel, Byte, Echo (SVG + expression states)
-    playground/         Editor and sandboxed preview
+    ui/                   Design-system primitives
+    companions/           Sprout, Pixel, Byte, Echo, Flux
+    lesson/               Block renderers and exercises
+    playground/           Editor and sandboxed preview
+    lab/                  Communication Lab activities and feedback
+    pulse/                Tech Pulse layouts and cards
   lib/
-    supabase/           Browser and server clients
-    learning/           Mastery, spaced revision, XP, momentum
-    offline/            Cache helpers and sync queue
-  types/
+    supabase/             Browser, server and admin clients
+    learning/             Levels, mastery and momentum helpers
+    lab/                  Communication assessment engine
+    pulse/                Feed parsing and freshness rules
 supabase/
-  migrations/           SQL schema and RLS policies
-  seed/                 Curriculum, exercises, facts, achievements
+  migrations/             Schema, functions and RLS
+  seed.sql                Curriculum, lab lessons, Big Ideas, sources, facts
 public/
-  icons/  manifest.webmanifest
+  manifest.webmanifest  sw.js  icons/
 ```
 
+Communication Lab and Tech Pulse are separate modules (own routes, components,
+lib folders and tables) that share auth, profiles, XP and daily activity.
+
 ---
 
-## 12. Data model
+## 14. Data model
 
-Relational, not a single JSON blob. Full SQL with constraints, indexes and RLS
-will live in `supabase/migrations/`.
+Relational, with foreign keys, unique constraints, indexes and RLS on every
+table. The full SQL is in `supabase/migrations/`.
 
-**Curriculum (readable by signed-in learners when published; writable by admins)**
-`learning_stages` · `modules` · `lessons` (with `track`: `code` | `communication`) ·
-`lesson_blocks` · `exercises` · `projects` · `achievements` · `tech_facts`
+**Shared**
+`profiles` (includes `role`: `learner` or `admin`) · `user_daily_activity` ·
+`user_streaks` · `achievements` · `user_achievements` · `user_skill_progress`
 
-**Learner data (each learner can only read and write their own rows)**
-`profiles` · `user_lesson_progress` · `user_exercise_attempts` ·
-`user_project_submissions` · `user_streaks` · `user_daily_activity` ·
-`user_achievements` · `user_skill_progress` · `user_revision_queue` ·
+**Code Trail**
+`learning_stages` · `modules` · `lessons` · `lesson_blocks` · `exercises` ·
+`exercise_answers` (server-only) · `projects` · `user_lesson_progress` ·
+`user_exercise_attempts` · `user_project_submissions` · `user_revision_queue`
+
+**Communication Lab**
+`communication_tracks` · `communication_lessons` · `communication_submissions`
+
+**Tech Pulse**
+`tech_sources` · `tech_feed_items` (candidates, admin only) · `tech_articles` ·
+`tech_article_quizzes` · `user_saved_articles` · `user_article_reads` ·
+`tech_quiz_attempts` · `user_topic_preferences` · `tech_facts` ·
 `user_seen_facts`
 
-**Security**
+**Integration**
+`curriculum_links` (connects a lesson or project to a lab lesson or article)
 
-- Row Level Security on every table.
-- Admin rights come from a server-checked role, never from the client.
-- The Supabase service-role key is used only on the server and is never shipped
-  to the browser.
-- Important writes (XP, achievements, mastery) are validated in the database or
-  on the server.
+**Access rules**
+
+- Published content is readable by signed-in learners.
+- Each learner can read and write only their own rows.
+- Only admins can create, edit or publish content. Admin status is a database
+  role checked by `is_admin()`, never something the browser can set.
+- XP, mastery and answer checking happen inside database functions.
+- The service-role key is used only by server routes (feed ingestion) and is
+  never sent to the browser.
 
 ---
 
-## 13. PWA and offline
+## 15. PWA and offline
 
-- Installable on Android, desktop and tablets, standalone display mode.
-- Previously opened lessons are readable offline.
-- In-progress exercises are saved locally.
-- Progress made offline is queued and synced when the connection returns; the
+- Installable on Android, desktop and tablets, in standalone mode.
+- Lessons, lab lessons and articles you have opened are readable offline.
+- In-progress exercises and lab drafts are saved locally.
+- Progress made offline is queued and synced when the connection returns. The
   UI shows **"Saved on this device"** until the server confirms, and never
   claims to have synced when it has not.
-- Clear network status indicator and a friendly offline fallback page.
-- Data-light by default: no autoplay video, lazy-loaded images, small assets.
+- Clear network status, a friendly offline page, an install prompt.
+- Data-light: no autoplay media, lazy images, small assets.
 
 ---
 
-## 14. Build phases
+## 16. Setting up Supabase
 
-Each phase is tested before the next begins.
+1. Create a project at [supabase.com](https://supabase.com).
+2. **SQL Editor:** run every file in `supabase/migrations/` in filename order,
+   then run `supabase/seed.sql`.
+3. **Authentication → Providers:** keep Email enabled with "Confirm email" on.
+4. **Authentication → URL Configuration:**
+   - Site URL: `http://localhost:3000` for now (your Vercel URL later).
+   - Redirect URLs: `http://localhost:3000/auth/callback` (and the Vercel
+     equivalent later).
+5. **Project Settings → API:** copy the Project URL and the `anon` public key
+   into `.env.local`. Copy the `service_role` key only if you will run feed
+   ingestion, and keep it server-side.
+6. **Make yourself an admin** after signing up once in the app:
 
-1. **Foundations**: Design system, landing page, authentication.
-2. **Profiles**: Supabase schema, RLS, onboarding.
-3. **Trail**: Dashboard and curriculum architecture.
-4. **Learning engine**: Block renderer, exercises, playground, feedback.
-5. **Progress**: Projects, skill map, Trail Momentum, achievements.
-6. **Communication Trail and Trail Notes**: Paired lessons, drills, fact cards.
-7. **PWA**: Manifest, service worker, offline and sync.
-8. **Admin**: Content management for stages, lessons, blocks, facts.
-9. **Polish**: Testing, accessibility audit, performance.
+   ```sql
+   update public.profiles set role = 'admin'
+   where id = (select id from auth.users where email = 'you@example.com');
+   ```
+
+7. **Feed ingestion (optional).** Set `SUPABASE_SERVICE_ROLE_KEY` and
+   `CRON_SECRET`, then call the route on a schedule (for example a Vercel Cron
+   job or any scheduler) with the secret as a bearer token:
+
+   ```bash
+   curl -X POST http://localhost:3000/api/pulse/ingest -H "Authorization: Bearer $CRON_SECRET"
+   ```
+
+   New items appear under **Admin → Tech Pulse → From the feeds**. Sources that
+   fail show their error there. Nothing is published until an admin writes and
+   publishes an article.
 
 ---
 
-## 15. Getting started (developers)
+## 17. Running locally
 
-> The app code arrives in Phase 1. These are the requirements it will need.
+**Requirements:** Node.js 20 or newer and a Supabase project.
 
-**Requirements:** Node.js 20+, a Supabase project, and (later) a Vercel account.
-
-Copy the example environment file and fill in your own values:
+```bash
+npm install
+```
 
 ```bash
 cp .env.example .env.local
 ```
 
-| Variable | Where it is used | Secret? |
+```bash
+npm run dev
+```
+
+| Variable | Used by | Secret? |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | Browser and server | No |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Browser and server | No (protected by RLS) |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server only: seeding, admin tasks | **Yes, never commit or expose** |
 | `NEXT_PUBLIC_SITE_URL` | Auth redirect links | No |
-| `AI_API_KEY` | Optional AI companion, server only | **Yes** |
+| `SUPABASE_SERVICE_ROLE_KEY` | Feed ingestion route only | **Yes, never commit or expose** |
+| `CRON_SECRET` | Protects the feed ingestion route | **Yes** |
+| `AI_API_KEY` | Reserved for a future AI companion; unused | **Yes** |
 
 Never commit `.env.local`.
 
 ---
 
-## 16. Working on this repo
+## 18. Build phases
+
+1. **Foundations**: Design system, companions, landing page, authentication.
+2. **Database**: Schema, RLS, functions and seed content.
+3. **Code Trail**: Onboarding, home, trail, lesson engine, exercises, playground.
+4. **Progress**: Projects, skill map, Trail Momentum, achievements.
+5. **Communication Lab**: Tracks, activities, feedback engine, voice practice.
+6. **Tech Pulse**: Sections, articles, quizzes, preferences, ingestion, Trail Notes.
+7. **Integration**: Curriculum links between the three modules.
+8. **PWA**: Manifest, service worker, offline and sync.
+9. **Admin**: Content management and publishing.
+10. **Polish**: Testing, accessibility, performance.
+
+### Current status
+
+Phases 1 to 9 are built. Known limits:
+
+- The AI companion is not built (see above).
+- Communication Lab scores are computed on the server, but the database
+  function accepts the score it is given, so a learner who calls the API
+  directly could inflate their own practice score. It only affects their own
+  practice record.
+- Signed-in screens have been type-checked and built, but need a connected
+  Supabase project to try end to end.
+
+---
+
+## 19. Working on this repo
 
 - `main` is the stable branch.
 - Work happens on `codetrail-updates` and is merged into `main` after review.
-- Small, focused commits with clear messages (the Communication Trail applies
-  to us too).
+- Small, focused commits with clear messages.
 - Nothing is deployed or connected to production without explicit approval.
