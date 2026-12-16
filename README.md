@@ -159,9 +159,14 @@ Feedback comes from three clearly labelled sources:
 2. **Self-review.** A short checklist the learner scores honestly, which
    matters most for speaking, where we do **not** claim to assess voice,
    accent or pronunciation.
-3. **Optional AI feedback.** Only when an AI key is configured on the server,
-   always labelled as AI feedback, never shown as the only judgement, and
-   never used to grade voice.
+3. **Optional AI feedback (not built yet).** If added later, it runs only when
+   an AI key is configured on the server, is always labelled as AI feedback,
+   is never shown as the only judgement, and is never used to grade voice.
+
+The score is 80% automated checks and 20% self-review. The rules live with each
+activity in the database and are re-run on the server when a response is
+submitted. Spoken practice can be recorded in the browser; the recording stays
+on the device, is never uploaded and is never scored.
 
 Every piece of feedback shows:
 
@@ -387,9 +392,10 @@ send their check results back with `postMessage`. Full-stack work links out to
 a proper development environment; we do not pretend everything runs safely in
 the browser.
 
-**AI companion (optional):** a modular server route that explains code,
-simplifies errors and gives hints using the learner's current stage. It is
-disabled unless a key is configured, and the app is complete without it.
+**AI companion (planned, not built):** a possible server route that explains
+code, simplifies errors and gives hints for the learner's current stage. It is
+not part of this build. The app is complete without it, and no feedback in the
+app is presented as AI.
 
 ---
 
@@ -545,6 +551,18 @@ table. The full SQL is in `supabase/migrations/`.
    where id = (select id from auth.users where email = 'you@example.com');
    ```
 
+7. **Feed ingestion (optional).** Set `SUPABASE_SERVICE_ROLE_KEY` and
+   `CRON_SECRET`, then call the route on a schedule (for example a Vercel Cron
+   job or any scheduler) with the secret as a bearer token:
+
+   ```bash
+   curl -X POST http://localhost:3000/api/pulse/ingest -H "Authorization: Bearer $CRON_SECRET"
+   ```
+
+   New items appear under **Admin → Tech Pulse → From the feeds**. Sources that
+   fail show their error there. Nothing is published until an admin writes and
+   publishes an article.
+
 ---
 
 ## 17. Running locally
@@ -570,7 +588,7 @@ npm run dev
 | `NEXT_PUBLIC_SITE_URL` | Auth redirect links | No |
 | `SUPABASE_SERVICE_ROLE_KEY` | Feed ingestion route only | **Yes, never commit or expose** |
 | `CRON_SECRET` | Protects the feed ingestion route | **Yes** |
-| `AI_API_KEY` | Optional AI feedback, server only | **Yes** |
+| `AI_API_KEY` | Reserved for a future AI companion; unused | **Yes** |
 
 Never commit `.env.local`.
 
@@ -588,6 +606,18 @@ Never commit `.env.local`.
 8. **PWA**: Manifest, service worker, offline and sync.
 9. **Admin**: Content management and publishing.
 10. **Polish**: Testing, accessibility, performance.
+
+### Current status
+
+Phases 1 to 9 are built. Known limits:
+
+- The AI companion is not built (see above).
+- Communication Lab scores are computed on the server, but the database
+  function accepts the score it is given, so a learner who calls the API
+  directly could inflate their own practice score. It only affects their own
+  practice record.
+- Signed-in screens have been type-checked and built, but need a connected
+  Supabase project to try end to end.
 
 ---
 
