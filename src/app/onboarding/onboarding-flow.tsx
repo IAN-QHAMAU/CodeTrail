@@ -56,7 +56,8 @@ export function OnboardingFlow({ initialName }: { initialName: string }) {
   const [name, setName] = useState(initialName);
   const [experience, setExperience] = useState('');
   const [goal, setGoal] = useState('');
-  const [weekly, setWeekly] = useState('4');
+  // No default: the learner must choose their weekly target themselves.
+  const [weekly, setWeekly] = useState('');
   const [prior, setPrior] = useState('');
   const [timezone, setTimezone] = useState('UTC');
 
@@ -66,9 +67,19 @@ export function OnboardingFlow({ initialName }: { initialName: string }) {
 
   const canNext = [name.trim().length > 0 && name.length <= 40, experience !== '', goal !== '', weekly !== ''][step];
   const s = STEPS[step];
+  const last = step === STEPS.length - 1;
+
+  // Only the final step may save. Pressing Enter on an earlier step moves on
+  // instead of submitting the whole form.
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    if (!last) {
+      e.preventDefault();
+      if (canNext) setStep(step + 1);
+    }
+  };
 
   return (
-    <form action={action} className="animate-rise">
+    <form action={action} onSubmit={onSubmit} className="animate-rise">
       {/* All answers travel together on the final submit. */}
       <input type="hidden" name="name" value={name} />
       <input type="hidden" name="experience" value={experience} />
@@ -100,7 +111,12 @@ export function OnboardingFlow({ initialName }: { initialName: string }) {
         </div>
       )}
       {step === 2 && <Choice name="Goal" options={GOALS} value={goal} onChange={setGoal} />}
-      {step === 3 && <Choice name="Weekly commitment" options={WEEKLY} value={weekly} onChange={setWeekly} />}
+      {step === 3 && (
+        <div className="space-y-3">
+          <Choice name="Weekly commitment" options={WEEKLY} value={weekly} onChange={setWeekly} />
+          <Hint>{weekly ? `You chose ${weekly} days a week. You can change this any time in Settings.` : 'Pick one to continue. You can change it any time in Settings.'}</Hint>
+        </div>
+      )}
 
       {state.error && <Notice tone="danger" className="mt-5">{state.error}</Notice>}
 
@@ -108,10 +124,12 @@ export function OnboardingFlow({ initialName }: { initialName: string }) {
         {step > 0 ? (
           <Button type="button" variant="quiet" onClick={() => setStep(step - 1)}><ArrowLeft size={18} aria-hidden /> Back</Button>
         ) : <span />}
-        {step < STEPS.length - 1 ? (
-          <Button type="button" variant="secondary" disabled={!canNext} onClick={() => setStep(step + 1)}>Next <ArrowRight size={18} aria-hidden /></Button>
+        {/* Distinct keys make React create a new button rather than turning the
+            Next button into the submit button mid-click, which submitted the form. */}
+        {!last ? (
+          <Button key="next" type="button" variant="secondary" disabled={!canNext} onClick={() => setStep(step + 1)}>Next <ArrowRight size={18} aria-hidden /></Button>
         ) : (
-          <Button type="submit" variant="primary" disabled={!canNext || pending}>
+          <Button key="submit" type="submit" variant="primary" disabled={!canNext || pending}>
             {pending && <Loader2 className="animate-spin" size={18} aria-hidden />} Start my trail
           </Button>
         )}
